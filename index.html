@@ -789,6 +789,11 @@
         }
         .hero .specialty { font-size: 1.15rem; color: var(--text-mid); margin-bottom: 0.5rem; }
         .hero .location { margin-bottom: 2rem; }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; max-width: 1050px; margin: 0 auto; }
+        .about-credentials { background-color: var(--bg-warm); padding: 2rem; border: 1px solid var(--border-taupe); border-radius: 2px; }
+        .about-credentials h3, .about-credentials h4 { font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-sage); margin: 1.5rem 0 0.75rem; }
+        .about-credentials h3 { margin-top: 0; }
+        .about-credentials p { font-size: 0.95rem; margin-bottom: 0.5rem; }
         .price-list {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -830,6 +835,8 @@
             .hero .business-name { font-size: 1.6rem; }
             .bundle-table th, .bundle-table td { padding: 0.75rem 0.6rem; }
             .panel { padding: 1.5rem; }
+            .about-content { grid-template-columns: 1fr; gap: 1.5rem; }
+            .about-credentials { padding: 1.5rem; }
             .price-list { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 0.6rem; }
             .price-box strong { font-size: 1.9rem; }
         }
@@ -869,10 +876,29 @@
 
     <!-- About -->
     <section class="white" id="about">
-        <div class="narrow">
+        <div class="container-wide">
             <h2 class="text-center">About</h2>
+            <div class="about-content">
+                <div>
             <p>I'm Nicole Tackaberry, a Certified Massage Therapist, Vodder-certified Manual Lymphatic Drainage specialist, and Corrective Exercise Specialist based in San Clemente. I specialize in Ehlers-Danlos Syndrome, hypermobility, the autistic body, and complex conditions.</p>
             <p>My integrative approach honors the full picture — body, nervous system, and lived experience — creating a safe space for people who have often been dismissed or misunderstood in traditional healthcare settings.</p>
+                </div>
+                <div class="about-credentials">
+                    <h3>Credentials &amp; Specializations</h3>
+                    <p><strong>CMT</strong> — Certified Massage Therapist</p>
+                    <h4>Advanced Training</h4>
+                    <p><strong>MLD</strong> — Manual Lymphatic Drainage (Vodder Method — gold-standard certification)</p>
+                    <p><strong>CES</strong> — Corrective Exercise Specialist</p>
+                    <h4>Clinical Focus</h4>
+                    <p>Lymphatic health &amp; drainage</p>
+                    <p>Autoimmune &amp; chronic conditions</p>
+                    <p>Chronic pain &amp; nervous system dysregulation</p>
+                    <p>Ehlers-Danlos Syndrome (EDS)</p>
+                    <p>Hypermobility Spectrum Disorder</p>
+                    <p>Dysautonomia (POTS, MCAS)</p>
+                    <p>Lymphedema management</p>
+                </div>
+            </div>
         </div>
     </section>
 
