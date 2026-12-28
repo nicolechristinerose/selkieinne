@@ -138,7 +138,7 @@
                 "itemOffered": {
                     "@type": "Service",
                     "name": "Online Corrective Exercise",
-                    "description": "One-on-one corrective exercise online. Starts at $100 an hour."
+                    "description": "One-on-one corrective exercise online via FaceTime or Zoom. Starts at $100 an hour."
                 },
                 "priceSpecification": {
                     "@type": "UnitPriceSpecification",
@@ -152,7 +152,7 @@
                 "itemOffered": {
                     "@type": "Service",
                     "name": "Extended Visit",
-                    "description": "Up to 3 hours, split between bodywork and corrective exercise."
+                    "description": "3 hours, split between bodywork and corrective exercise."
                 },
                 "price": "465",
                 "priceCurrency": "USD"
@@ -161,8 +161,22 @@
                 "@type": "Offer",
                 "itemOffered": {
                     "@type": "Service",
+                    "name": "Mobile Session",
+                    "description": "2-hour bodywork and corrective exercise session at your location, Los Angeles to San Diego. Travel and setup included. By request; weekends may be available."
+                },
+                "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": "600",
+                    "maxPrice": "1000",
+                    "priceCurrency": "USD"
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
                     "name": "Consultation",
-                    "description": "50-minute general wellness consultation over FaceTime."
+                    "description": "50-minute general wellness consultation over FaceTime or Zoom."
                 },
                 "price": "100",
                 "priceCurrency": "USD"
@@ -812,11 +826,16 @@
         .bundle-table tbody th { font-weight: 500; }
         .bundle-table td strong { font-size: 1.15rem; }
         .bundle-table small { display: block; font-size: 0.85rem; color: var(--text-mid); font-weight: 400; }
-        .two-up { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+        .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
         .panel { background: var(--bg-warm); border: 1px solid var(--border-taupe); border-radius: 4px; padding: 2rem; display: flex; flex-direction: column; align-items: flex-start; }
         .panel h2 { font-size: 2rem; margin-bottom: 0.5rem; }
         .panel .panel-price { font-weight: 600; color: var(--text-dark); }
         .panel .btn { margin-top: auto; }
+        .panel-wide { grid-column: 1 / -1; }
+        .panel-wide .price-list { width: 100%; margin: 0.5rem 0 1.5rem; grid-template-columns: repeat(4, 1fr); }
+        .panel-wide .price-box { background: var(--bg-warm); display: flex; flex-direction: column; justify-content: space-between; }
+        .same-day { background: var(--white); border-left: 3px solid var(--accent-sea); padding: 1rem 1.25rem; margin-bottom: 2rem; font-size: 0.98rem; }
+        section.white .same-day { background: var(--bg-warm); }
         .fine-print { font-size: 0.9rem; font-style: italic; }
         details { border-bottom: 1px solid var(--border-taupe); }
         summary { cursor: pointer; padding: 1.1rem 0; font-weight: 500; font-size: 1.1rem; color: var(--text-dark); }
@@ -845,6 +864,9 @@
             .hero .business-name { font-size: 1.6rem; }
             .bundle-table th, .bundle-table td { padding: 0.75rem 0.6rem; }
             .panel { padding: 1.5rem; }
+            .two-up { grid-template-columns: 1fr; }
+            .panel-wide .price-list { grid-template-columns: 1fr 1fr; }
+            .panel .btn { max-width: 100%; text-align: center; }
             .about-credentials { grid-template-columns: 1fr; gap: 1.5rem; }
             .about-credentials { padding: 1.5rem; }
             .price-list { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 0.6rem; }
@@ -875,7 +897,7 @@
             <h1>Nicole Tackaberry</h1>
             <p class="business-name">Selkie Inne</p>
             <p class="credentials">Integrative Bodywork · Vodder-Certified Manual Lymphatic Drainage · Corrective Exercise</p>
-            <p class="specialty">Specializing in Ehlers-Danlos Syndrome, hypermobility, the autistic body and complex conditions</p>
+            <p class="specialty">Specializing in Ehlers-Danlos Syndrome and complex conditions</p>
             <p class="location">San Clemente, California</p>
             <div class="cta-group">
                 <a href="https://selkieinne.setmore.com" class="btn" target="_blank" rel="noopener noreferrer">Book a Session</a>
@@ -939,6 +961,7 @@
                     <tr><th scope="row">10 sessions<small>+ free CBD balm</small></th><td><strong>$1,700</strong><small>save $150</small></td><td><strong>$2,000</strong><small>save $350</small></td></tr>
                 </tbody>
             </table>
+            <p class="same-day">Same-day appointments are full price. Bundle sessions can't be used for same-day bookings, so please schedule those at least a day ahead.</p>
             <div class="text-center"><a href="https://selkieinne.setmore.com" class="btn" target="_blank" rel="noopener noreferrer">Book Bodywork</a></div>
         </div>
     </section>
@@ -962,7 +985,7 @@
                     <tr><th scope="row">5 sessions</th><td><strong>$540</strong><small>save $60</small></td><td><strong>$810</strong><small>save $90</small></td></tr>
                 </tbody>
             </table>
-            <h3>Online</h3>
+            <h3>Online via FaceTime or Zoom</h3>
             <p>Starts at <strong>$100 an hour</strong>.</p>
             <div class="text-center"><a href="https://selkieinne.setmore.com" class="btn" target="_blank" rel="noopener noreferrer">Book Corrective Exercise</a></div>
         </div>
@@ -973,16 +996,30 @@
         <div class="two-up">
             <div class="panel" style="background: var(--white);">
                 <h2>Traveling to See Me?</h2>
-                <p class="panel-price">Up to 3 hours · $465</p>
+                <p class="panel-price">3 hours · $465</p>
                 <p>Book one longer visit. We'll split the time between bodywork and corrective exercise based on your goals and what you need that day. We'll meet at my studio, or use both my studio and a nearby gym, depending on your goals and where you're at. The price stays the same either way.</p>
                 <a href="https://selkieinne.setmore.com" class="btn" target="_blank" rel="noopener noreferrer">Book a Longer Visit</a>
             </div>
             <div class="panel" id="consultation" style="background: var(--white);">
                 <h2>Consultation</h2>
-                <p class="panel-price">50 minutes over FaceTime · $100</p>
-                <p>Not sure where to start? We'll talk over FaceTime about your health history, movement, stress, eating habits and goals, and what kind of care makes sense for you.</p>
+                <p class="panel-price">50 minutes · $100</p>
+                <p>Not sure where to start? We'll talk over FaceTime or Zoom about your health history, movement, stress, eating habits and goals, and what kind of care makes sense for you.</p>
                 <p class="fine-print">This is general wellness guidance. It doesn't replace medical care, therapy or nutrition treatment.</p>
                 <a href="https://selkieinne.setmore.com" class="btn" target="_blank" rel="noopener noreferrer">Book a Consultation</a>
+            </div>
+            <div class="panel panel-wide" id="mobile" style="background: var(--white);">
+                <h2>Mobile Sessions</h2>
+                <p class="panel-price">2 hours, travel and setup included</p>
+                <p>I can bring the session to you, anywhere from Los Angeles to San Diego. We'll use the time for bodywork, corrective exercise or both, depending on what you need. The price stays the same either way.</p>
+                <p>Mobile sessions are by request. Weekends may be available, so ask me about the day you have in mind.</p>
+                <div class="price-list">
+                <div class="price-box"><span>Within 15 miles of San Clemente</span><strong>$600</strong></div>
+                <div class="price-box"><span>15 to 40 miles</span><strong>$750</strong></div>
+                <div class="price-box"><span>Over 40 miles, up to Los Angeles or San Diego</span><strong>$1,000</strong></div>
+                <div class="price-box"><span>Each extra hour</span><strong>$250</strong></div>
+            </div>
+                <p class="fine-print">2-hour minimum. Please have a clear space of about 8 by 10 feet ready. Bundles don't apply to mobile sessions.</p>
+                <a href="mailto:nicolechristinerose@gmail.com?subject=Mobile%20Session%20Request" class="btn">Ask About a Mobile Session</a>
             </div>
         </div>
     </section>
@@ -1028,6 +1065,8 @@
                     <p>10:00 AM – 1:00 PM</p>
                     <p style="margin-top: 0.75rem;">Thursday – Friday</p>
                     <p>9:30 AM – 3:00 PM</p>
+                    <p style="margin-top: 0.75rem;">Saturday &amp; Sunday</p>
+                    <p>Mobile sessions may be available by request</p>
                 </div>
                 <div class="hours-contact-item">
                     <h4>Location</h4>
